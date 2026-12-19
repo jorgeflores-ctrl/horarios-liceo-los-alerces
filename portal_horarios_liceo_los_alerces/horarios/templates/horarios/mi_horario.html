@@ -1,0 +1,70 @@
+{% extends "horarios/base.html" %}
+
+{% block title %}Mi Horario Semanal – Liceo Los Alerces{% endblock %}
+
+{% block content %}
+<section aria-labelledby="titulo-horario">
+    <div class="cabecera-seccion">
+        <div>
+            <h1 id="titulo-horario">Mi Horario Semanal</h1>
+            <p class="texto-ayuda">Docente: <strong>{{ nombre_docente }}</strong></p>
+        </div>
+
+        {% if tiene_asignaciones %}
+        <a href="{% url 'exportar_horario' %}" class="boton boton-acento">
+            Descargar en Excel (.xlsx)
+        </a>
+        {% endif %}
+    </div>
+
+    {% if not tiene_asignaciones %}
+    <div class="aviso-info" role="status">
+        Todavía no tienes bloques horarios asignados. Si crees que falta alguna clase, consulta con Jefatura.
+    </div>
+    {% endif %}
+
+    <div class="contenedor-tabla" tabindex="0" aria-label="Tabla de horario semanal">
+        <table class="tabla-horario">
+            <caption class="solo-lectores">
+                Horario semanal de clases correspondiente a {{ nombre_docente }}
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Bloque horario</th>
+                    {% for dia in dias %}
+                        <th scope="col">{{ dia }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in filas %}
+                <tr>
+                    <th scope="row" class="celda-bloque">
+                        Bloque {{ fila.bloque.numero }}<br>
+                        <span class="hora-bloque">
+                            {{ fila.bloque.hora_inicio|time:"H:i" }} – {{ fila.bloque.hora_fin|time:"H:i" }}
+                        </span>
+                    </th>
+                    {% for asignacion in fila.celdas %}
+                    <td class="{% if asignacion %}celda-ocupada{% else %}celda-libre{% endif %}">
+                        {% if asignacion %}
+                            <span class="asignatura-nombre">{{ asignacion.asignatura.nombre }}</span>
+                            <span class="curso-nombre">{{ asignacion.curso.nombre }}</span>
+                        {% else %}
+                            <span class="texto-libre">—</span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="texto-centro">
+                        No hay bloques horarios configurados en el sistema.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

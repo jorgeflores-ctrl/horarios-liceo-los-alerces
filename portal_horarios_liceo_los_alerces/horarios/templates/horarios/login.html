@@ -1,0 +1,49 @@
+{% extends "horarios/base.html" %}
+
+{% block title %}Iniciar sesión – Portal de Horarios{% endblock %}
+
+{% block content %}
+<section class="tarjeta-login" aria-labelledby="titulo-login">
+    <h1 id="titulo-login">Iniciar sesión</h1>
+    <p class="texto-ayuda">
+        Ingrese con la cuenta entregada por Jefatura para consultar su horario semanal.
+    </p>
+
+    {% if error %}
+    <div class="alerta-error" role="alert">
+        <span aria-hidden="true">⚠</span>
+        <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="campo">
+            <label for="id_username">Usuario</label>
+            <input
+                type="text"
+                id="id_username"
+                name="username"
+                value="{{ usuario_ingresado }}"
+                autocomplete="username"
+                required
+                autofocus
+            >
+        </div>
+
+        <div class="campo">
+            <label for="id_password">Contraseña</label>
+            <input
+                type="password"
+                id="id_password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="boton boton-primario boton-ancho">Entrar</button>
+    </form>
+</section>
+{% endblock %}

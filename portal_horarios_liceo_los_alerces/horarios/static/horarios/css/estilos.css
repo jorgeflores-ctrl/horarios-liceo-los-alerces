@@ -1,0 +1,328 @@
+/* Paleta definida en la Primera Etapa (contraste verificado WCAG 2.2 AA) */
+:root {
+    --color-primario: #1F4E79;
+    --color-primario-hover: #163A5B;
+    --color-acento: #2E7D5B;
+    --color-acento-hover: #236146;
+    --color-fondo: #FAF8F3;
+    --color-superficie: #FFFFFF;
+    --color-texto: #1E1E1E;
+    --color-borde: #C7CED6;
+    --color-error: #B00020;
+    --color-error-fondo: #FDF2F4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Accesibilidad: enlace de salto y foco visible para teclado */
+.enlace-salto {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--color-primario);
+    color: #FFFFFF;
+    padding: 8px 16px;
+    z-index: 100;
+}
+
+.enlace-salto:focus {
+    left: 16px;
+    top: 12px;
+}
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.contenedor-tabla:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+}
+
+/* Encabezado */
+.encabezado {
+    background-color: var(--color-primario);
+    color: #FFFFFF;
+    padding: 14px 0;
+}
+
+.encabezado-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-svg {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.marca-titulo {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.marca-subtitulo {
+    display: block;
+    font-size: 14px;
+    opacity: 0.92;
+}
+
+.barra-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nombre-usuario {
+    font-weight: 600;
+}
+
+.form-logout {
+    margin: 0;
+}
+
+/* Contenido principal */
+.contenido {
+    flex: 1;
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 8px 0;
+    color: var(--color-primario);
+}
+
+.texto-ayuda {
+    margin: 0 0 20px 0;
+}
+
+/* Botones */
+.boton {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.boton-primario {
+    background-color: var(--color-primario);
+    color: #FFFFFF;
+}
+
+.boton-primario:hover {
+    background-color: var(--color-primario-hover);
+}
+
+.boton-acento {
+    background-color: var(--color-acento);
+    color: #FFFFFF;
+}
+
+.boton-acento:hover {
+    background-color: var(--color-acento-hover);
+}
+
+.boton-secundario {
+    background-color: #FFFFFF;
+    color: var(--color-primario);
+}
+
+.boton-salir {
+    background-color: transparent;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+    padding: 8px 14px;
+}
+
+.boton-salir:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.boton-ancho {
+    width: 100%;
+}
+
+/* Tarjeta de login (4 columnas centradas) */
+.tarjeta-login {
+    max-width: 420px;
+    margin: 24px auto;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 28px;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 1.5px solid #6E7781;
+    border-radius: 6px;
+    color: var(--color-texto);
+    background-color: #FFFFFF;
+}
+
+/* Alertas */
+.alerta-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background-color: var(--color-error-fondo);
+    color: var(--color-error);
+    border: 1.5px solid var(--color-error);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.aviso-info {
+    background-color: #EDF4FA;
+    border-left: 4px solid var(--color-primario);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+/* Cabecera de horario y tabla */
+.cabecera-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.contenedor-tabla {
+    overflow-x: auto;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+.tabla-horario {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.tabla-horario th,
+.tabla-horario td {
+    border: 1px solid var(--color-borde);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla-horario thead th {
+    background-color: var(--color-primario);
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: center;
+}
+
+.celda-bloque {
+    background-color: #F2F5F8;
+    width: 170px;
+    font-weight: 700;
+}
+
+.hora-bloque {
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.celda-ocupada {
+    background-color: #EEF6F2;
+}
+
+.asignatura-nombre {
+    display: block;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+.curso-nombre {
+    display: block;
+    font-size: 15px;
+}
+
+.celda-libre {
+    text-align: center;
+    color: #595959;
+}
+
+.texto-centro {
+    text-align: center;
+}
+
+/* Pie de página */
+.pie {
+    border-top: 1px solid var(--color-borde);
+    padding: 16px 0;
+    font-size: 14px;
+    color: #4A4A4A;
+    text-align: center;
+}

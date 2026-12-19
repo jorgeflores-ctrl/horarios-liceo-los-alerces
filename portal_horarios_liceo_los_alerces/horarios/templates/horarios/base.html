@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portal de Horarios – Liceo Los Alerces{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'horarios/css/estilos.css' %}">
+</head>
+<body>
+    <a href="#contenido-principal" class="enlace-salto">Ir al contenido principal</a>
+
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <div class="marca">
+                <svg class="logo-svg" viewBox="0 0 40 40" role="img" aria-label="Logotipo del Liceo Los Alerces">
+                    <rect x="2" y="2" width="36" height="36" rx="6" fill="#FAF8F3" />
+                    <polygon points="15,8 7,24 23,24" fill="#2E7D5B" />
+                    <rect x="13" y="24" width="4" height="7" fill="#1F4E79" />
+                    <rect x="24" y="13" width="9" height="14" rx="1" fill="none" stroke="#1F4E79" stroke-width="2" />
+                    <line x1="24" y1="18" x2="33" y2="18" stroke="#1F4E79" stroke-width="1.5" />
+                    <line x1="28.5" y1="13" x2="28.5" y2="27" stroke="#1F4E79" stroke-width="1.5" />
+                </svg>
+                <div>
+                    <span class="marca-titulo">Portal de Horarios</span>
+                    <span class="marca-subtitulo">Liceo Los Alerces</span>
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+            <nav class="barra-usuario" aria-label="Acciones de cuenta">
+                <span class="nombre-usuario">{{ user.get_full_name|default:user.username }}</span>
+                {% if user.is_staff %}
+                    <a href="/admin/" class="boton boton-secundario">Panel de Jefatura</a>
+                {% endif %}
+                <form method="post" action="{% url 'logout' %}" class="form-logout">
+                    {% csrf_token %}
+                    <button type="submit" class="boton boton-salir">Cerrar sesión</button>
+                </form>
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="contenedor contenido">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>Portal de Horarios – Liceo Los Alerces (datos ficticios de uso académico). Código bajo licencia MIT.</p>
+        </div>
+    </footer>
+</body>
+</html>
